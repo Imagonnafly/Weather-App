@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Weather Max</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light-theme" id="app-body">
+    
+    <div id="weather-particles"></div>
+
+    <nav class="top-nav">
+        <h1 class="logo">Horizon<span>Max</span></h1>
+        <div class="nav-controls">
+            <button id="unit-toggle" title="Toggle °C / °F">°C</button>
+            <button id="theme-toggle" title="Toggle Dark/Light Mode">🌙</button>
+        </div>
+    </nav>
+
+    <div class="app-wrapper">
+        <header class="search-container">
+            <div class="search-bar-wrapper">
+                <input type="text" id="city-input" placeholder="Search for a city (e.g. Lonon)..." autocomplete="off">
+                <ul id="autocomplete-list" class="autocomplete-list hidden"></ul>
+                
+                <button id="gps-btn" title="Use Current Location">📍</button>
+                <button id="search-btn">Search</button>
+            </div>
+            
+            <div class="favorites-bar" id="favorites-bar">
+                <span>⭐ Favorites:</span>
+                <div id="favorites-list" class="fav-list"></div>
+            </div>
+        </header>
+
+        <div id="loading-spinner" class="spinner hidden">Fetching meteorological data...</div>
+
+        <main id="weather-dashboard" class="dashboard-grid hidden">
+            
+            <section class="card primary-card">
+                <div class="main-meta">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h2 id="location-display">---, --</h2>
+                        <button id="fav-btn" title="Save to Favorites">☆</button>
+                    </div>
+                    <p id="date-display">Today</p>
+                </div>
+                <div class="main-condition-block">
+                    <img id="weather-icon" src="" alt="Condition icon">
+                    <h1 id="temperature">--°</h1>
+                    <p id="description">--</p>
+                </div>
+            </section>
+
+            <section class="card metrics-grid">
+                <div class="metric-box"><span class="m-icon">🌡️</span><div><p class="m-label">Feels Like</p><p id="feels-like" class="m-value">--°</p></div></div>
+                <div class="metric-box"><span class="m-icon">💧</span><div><p class="m-label">Humidity</p><p id="humidity" class="m-value">--%</p></div></div>
+                <div class="metric-box"><span class="m-icon">🌬️</span><div><p class="m-label">Wind</p><p id="wind-speed" class="m-value">--</p></div></div>
+                <div class="metric-box"><span class="m-icon">🧭</span><div><p class="m-label">Direction</p><p id="wind-dir" class="m-value">--</p></div></div>
+                <div class="metric-box"><span class="m-icon">🌅</span><div><p class="m-label">Sunrise</p><p id="sunrise" class="m-value">--:--</p></div></div>
+                <div class="metric-box"><span class="m-icon">🌖</span><div><p class="m-label">Moon Phase</p><p id="moon-phase" class="m-value">--</p></div></div>
+            </section>
+
+            <section class="card chart-card">
+                <div class="chart-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3>24-Hour Trends</h3>
+                    <div class="chart-toggles">
+                        <button class="chart-btn active" data-dataset="temp">Temp</button>
+                        <button class="chart-btn" data-dataset="humidity">Humidity</button>
+                        <button class="chart-btn" data-dataset="wind">Wind</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="weatherChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card forecast-card">
+                <h3>5-Day Forecast</h3>
+                <div id="forecast-container" class="timeline-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
